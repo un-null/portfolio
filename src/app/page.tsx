@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import ActionIcon from "@/components/icons/action-icon";
 import StackIcon from "@/components/icons/stack-icon";
 import InterviewCard from "@/components/interview-card";
@@ -45,23 +47,30 @@ export default async function Home() {
                     {item.date}
                   </td>
                   <td className="whitespace-nowrap p-0 pr-4 text-left align-middle tabular-nums text-[#EEEEEE]">
-                    {item.domain || item.public_url ? (
-                      <a
-                        href={item.domain || item.public_url || ""}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    <div className="flex items-center gap-2">
+                      <Link
+                        href={`/works/${item.slug}`}
                         className="hover:underline"
                       >
                         {item.title}
-                      </a>
-                    ) : (
-                      <p>{item.title}</p>
-                    )}
-                    {item.archived ? (
-                      <span className="ml-2 rounded border border-[#4A2A2A] bg-[#2A1A1A] px-1.5 py-0.5 text-[10px] text-[#E5726B]">
-                        archived
-                      </span>
-                    ) : null}
+                      </Link>
+                      {item.domain || item.public_url ? (
+                        <a
+                          href={item.domain || item.public_url || ""}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${item.title} website`}
+                          className="text-xs text-zinc-400 hover:text-[#EEEEEE]"
+                        >
+                          ↗
+                        </a>
+                      ) : null}
+                      {item.archived ? (
+                        <span className="rounded border border-[#4A2A2A] bg-[#2A1A1A] px-1.5 py-0.5 text-[10px] text-[#E5726B]">
+                          archived
+                        </span>
+                      ) : null}
+                    </div>
                   </td>
                   <td className="w-0 whitespace-nowrap p-0 text-left align-middle tabular-nums">
                     <ul className="flex space-x-2 text-[#EEEEEE]">

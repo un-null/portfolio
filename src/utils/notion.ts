@@ -64,8 +64,15 @@ export const getAllWorks = async () => {
         d.properties["Languages"].type === "multi_select"
           ? d.properties["Languages"].multi_select
           : [];
+
+      const slug =
+        d.properties["Slug"]?.type === "rich_text"
+          ? plainText(d.properties["Slug"].rich_text)
+          : "";
+
       return {
         id,
+        slug: slug || id,
         public_url,
         title,
         date,
@@ -267,7 +274,7 @@ const fetchBlocks = async (
 export const getPageById = async (id: string): Promise<BlockWithChildren[]> => {
   "use cache";
   cacheLife("hours");
-  cacheTag(`blog-${id}`);
+  cacheTag(`page-${id}`);
 
   return fetchBlocks(id, 0);
 };
