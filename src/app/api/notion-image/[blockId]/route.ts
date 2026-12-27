@@ -2,18 +2,11 @@ import { APIResponseError } from "@notionhq/client";
 
 import { notion } from "@/utils/notion";
 
-const UUID =
-  /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i;
-
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ blockId: string }> },
 ) {
   const { blockId } = await params;
-
-  if (!UUID.test(blockId)) {
-    return new Response("Not Found", { status: 404 });
-  }
 
   try {
     const block = await notion.blocks.retrieve({ block_id: blockId });

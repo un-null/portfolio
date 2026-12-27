@@ -2,6 +2,34 @@ import { Fragment, type ReactNode } from "react";
 
 import type { RichTextItemResponse } from "@notionhq/client/build/src/api-endpoints";
 
+import type { SelectColor } from "@/types/notion";
+
+const textColors: Record<SelectColor, string> = {
+  default: "",
+  gray: "text-[#9A9DA0]",
+  brown: "text-[#C49A7A]",
+  orange: "text-[#E0A575]",
+  yellow: "text-[#D8C878]",
+  green: "text-[#8BC9A8]",
+  blue: "text-[#8EB8E0]",
+  purple: "text-[#B49BE0]",
+  pink: "text-[#E09BC0]",
+  red: "text-[#E58B8B]",
+};
+
+const backgroundColors: Record<SelectColor, string> = {
+  default: "",
+  gray: "bg-[#2d2f31]",
+  brown: "bg-[#332a23]",
+  orange: "bg-[#38291e]",
+  yellow: "bg-[#332f1f]",
+  green: "bg-[#1f2e28]",
+  blue: "bg-[#1f2a33]",
+  purple: "bg-[#2a2135]",
+  pink: "bg-[#331f2b]",
+  red: "bg-[#331f1f]",
+};
+
 export const RichText = ({ text }: { text: RichTextItemResponse[] }) => {
   if (text.length === 0) {
     return null;
@@ -30,6 +58,17 @@ export const RichText = ({ text }: { text: RichTextItemResponse[] }) => {
         }
         if (item.annotations.underline) {
           node = <u>{node}</u>;
+        }
+        const color = item.annotations.color;
+        const baseColor = color.replace("_background", "") as SelectColor;
+        if (color.endsWith("_background")) {
+          node = (
+            <span className={`${backgroundColors[baseColor]} rounded-sm`}>
+              {node}
+            </span>
+          );
+        } else if (baseColor !== "default") {
+          node = <span className={textColors[baseColor]}>{node}</span>;
         }
         if (item.href) {
           node = (

@@ -1,5 +1,6 @@
 import type { BlockWithChildren } from "@/utils/notion";
 
+import { Bookmark } from "./bookmark";
 import { Callout } from "./callout";
 import { Heading, type HeadingBlock } from "./heading";
 import { ImageBlock } from "./image";
@@ -138,7 +139,18 @@ export const BlockToJSX = ({
 }) => {
   switch (block.type) {
     case "paragraph":
-      return <Paragraph block={block} />;
+      return (
+        <>
+          <Paragraph block={block} />
+          {block.children?.length ? (
+            <div className="pl-4">
+              <Blocks blocks={block.children} headings={headings} />
+            </div>
+          ) : null}
+        </>
+      );
+    case "bookmark":
+      return <Bookmark block={block} />;
     case "heading_1":
     case "heading_2":
     case "heading_3":
