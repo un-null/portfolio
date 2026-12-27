@@ -54,17 +54,6 @@ export default async function Home() {
                       >
                         {item.title}
                       </Link>
-                      {item.domain || item.public_url ? (
-                        <a
-                          href={item.domain || item.public_url || ""}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${item.title} website`}
-                          className="text-xs text-zinc-400 hover:text-[#EEEEEE]"
-                        >
-                          ↗
-                        </a>
-                      ) : null}
                       {item.archived ? (
                         <span className="rounded border border-[#4A2A2A] bg-[#2A1A1A] px-1.5 py-0.5 text-[10px] text-[#E5726B]">
                           archived

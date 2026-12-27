@@ -70,9 +70,19 @@ export const getAllWorks = async () => {
           ? plainText(d.properties["Slug"].rich_text)
           : "";
 
+      const icon =
+        d.icon?.type === "emoji"
+          ? { type: "emoji" as const, emoji: d.icon.emoji }
+          : d.icon?.type === "external"
+          ? { type: "external" as const, url: d.icon.external.url }
+          : d.icon?.type === "file"
+          ? { type: "file" as const }
+          : null;
+
       return {
         id,
         slug: slug || id,
+        icon,
         public_url,
         title,
         date,
@@ -248,24 +258,17 @@ export const getPublishedProject = async () => {
   };
 };
 
-const fetchBlocks = async (
-  blockId: string,
-  depth: number,
-): Promise<BlockWithChildren[]> => {
+const fetchBlocks = async (blockId: string): Promise<BlockWithChildren[]> => {
   const blocks = (
     await collectPaginatedAPI(notion.blocks.children.list, {
       block_id: blockId,
     })
   ).filter(isFullBlock);
 
-  if (depth >= 2) {
-    return blocks;
-  }
-
   return Promise.all(
     blocks.map(async (block) =>
       block.has_children
-        ? { ...block, children: await fetchBlocks(block.id, depth + 1) }
+        ? { ...block, children: await fetchBlocks(block.id) }
         : block,
     ),
   );
@@ -276,7 +279,7 @@ export const getPageById = async (id: string): Promise<BlockWithChildren[]> => {
   cacheLife("hours");
   cacheTag(`page-${id}`);
 
-  return fetchBlocks(id, 0);
+  return fetchBlocks(id);
 };
 
 export const tagColor = (color: SelectColor) => {

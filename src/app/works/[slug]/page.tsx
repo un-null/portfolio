@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,10 +31,30 @@ export async function generateMetadata(props: {
   };
 }
 
-export default async function WorkDetail(props: {
+const WorkDetailFallback = () => (
+  <div className="animate-pulse">
+    <div className="mt-4 h-4 w-16 rounded bg-[#2a2a2a]" />
+    <div className="mt-8 h-8 w-48 rounded bg-[#2a2a2a]" />
+    <div className="mt-3 h-3 w-40 rounded bg-[#2a2a2a]" />
+  </div>
+);
+
+export default function WorkDetail(props: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await props.params;
+  return (
+    <Suspense fallback={<WorkDetailFallback />}>
+      <WorkDetailContent params={props.params} />
+    </Suspense>
+  );
+}
+
+async function WorkDetailContent({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   const { result } = await getAllWorks();
   const work = result.find((item) => item.slug === slug);
 
